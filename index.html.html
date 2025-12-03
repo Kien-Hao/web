@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThS. Võ Thị Kiên Hảo - Giảng viên Công nghệ Thực phẩm</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --light-blue: #e0f2fe;
+            --accent-yellow: #fbbf24;
+            --dark-blue: #0369a1;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ecfeff 100%);
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(3, 105, 161, 0.85)),
+                        url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: left 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            left: 0;
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #fef3c7, #fef9c3);
+            border-left: 4px solid var(--accent-yellow);
+        }
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-yellow), var(--primary-blue), transparent);
+        }
+        
+        .image-gallery img {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .publication-card {
+            border-left: 4px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .publication-card:hover {
+            border-left-color: var(--accent-yellow);
+            background: linear-gradient(90deg, #fef3c7 0%, white 100%);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+
+        .result-display {
+            background: linear-gradient(135deg, #dcfce7, #d1fae5);
+            border: 2px solid #22c55e;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-flask text-sky-500 text-2xl"></i>
+                    <span class="font-bold text-sky-700">ThS. Võ Thị Kiên Hảo</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-sky-500 font-medium py-2">Trang chủ</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-sky-500 font-medium py-2">Giới thiệu</a>
+                    <a href="#teaching" class="nav-link text-gray-700 hover:text-sky-500 font-medium py-2">Giảng dạy</a>
+                    <a href="#publications" class="nav-link text-gray-700 hover:text-sky-500 font-medium py-2">Bài báo</a>
+                    <a href="#research" class="nav-link text-gray-700 hover:text-sky-500 font-medium py-2">Đề tài</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-sky-500">Trang chủ</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-sky-500">Giới thiệu</a>
+                <a href="#teaching" class="block py-2 text-gray-700 hover:text-sky-500">Giảng dạy</a>
+                <a href="#publications" class="block py-2 text-gray-700 hover:text-sky-500">Bài báo</a>
+                <a href="#research" class="block py-2 text-gray-700 hover:text-sky-500">Đề tài</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-banner min-h-screen flex items-center justify-center relative pt-16">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-sky-900/30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div class="mb-8 floating">
+                    <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 p-1 shadow-2xl">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                            <i class="fas fa-user-tie text-6xl text-sky-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="title-font text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
+                    ThS. <span class="gradient-text">Võ Thị Kiên Hảo</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-sky-100 mb-8 font-light">
+                    Giảng viên ngành Công nghệ Thực phẩm
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full">
+                        <i class="fas fa-university mr-2"></i>Trường Đại học Tây Đô
+                    </span>
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full">
+                        <i class="fas fa-microscope mr-2"></i>Khoa Sinh học Ứng dụng
+                    </span>
+                </div>
+                
+                <!-- Image Gallery -->
+                <div class="image-gallery grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-8">
+                    <div class="rounded-xl overflow-hidden shadow-lg h-32 md:h-40">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" 
+                             alt="Bánh kẹo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-32 md:h-40">
+                        <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?w=400&q=80" 
+                             alt="Trái cây" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-32 md:h-40">
+                        <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&q=80" 
+                             alt="Hải sản" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-32 md:h-40">
+                        <img src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?w=400&q=80" 
+                             alt="Thực phẩm" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <a href="#about" class="text-white text-3xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-br from-sky-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-amber-500 mb-4">Giới Thiệu</h2>
+                <div class="section-divider w-32 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="card-3d bg-white rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sky-400 to-sky-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Thạc sĩ Công nghệ Thực phẩm</h3>
+                            <p class="text-sky-600">Khoa Sinh học Ứng dụng</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Giảng viên tại Trường Đại học Tây Đô, chuyên nghiên cứu về chế biến và bảo quản thực phẩm. 
+                        Với nhiều năm kinh nghiệm trong lĩnh vực công nghệ thực phẩm, tôi đam mê nghiên cứu và 
+                        truyền đạt kiến thức cho thế hệ sinh viên.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-sky-50 rounded-lg">
+                            <i class="fas fa-phone-alt text-sky-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Điện thoại liên hệ</p>
+                                <p class="font-semibold text-gray-800">0982 829 739</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-amber-50 rounded-lg">
+                            <i class="fas fa-envelope text-amber-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <a href="mailto:vtkhao@tdu.edu.vn" class="font-semibold text-sky-600 hover:text-sky-700">
+                                    vtkhao@tdu.edu.vn
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i class="fas fa-map-marker-alt text-green-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Địa chỉ</p>
+                                <p class="font-semibold text-gray-800">Trường Đại học Tây Đô</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-lg h-48">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" 
+                             alt="Phòng thí nghiệm" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-48">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=400&q=80" 
+                             alt="Nghiên cứu" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-48 col-span-2">
+                        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&q=80" 
+                             alt="Thí nghiệm thực phẩm" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section id="teaching" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-amber-500 mb-4">Giảng Dạy</h2>
+                <div class="section-divider w-32 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Subject Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card-3d bg-gradient-to-br from-sky-500 to-sky-600 rounded-2xl shadow-xl p-6 text-white">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-snowflake text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Công nghệ Lạnh Thực phẩm</h3>
+                    </div>
+                    <p class="text-sky-100 text-sm text-center">
+                        Nghiên cứu các phương pháp bảo quản thực phẩm bằng nhiệt độ thấp
+                    </p>
+                </div>
+
+                <div class="card-3d bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl shadow-xl p-6 text-white">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cookie text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Công nghệ Chế biến Đường và Bánh kẹo</h3>
+                    </div>
+                    <p class="text-amber-100 text-sm text-center">
+                        Quy trình sản xuất đường và các sản phẩm bánh kẹo công nghiệp
+                    </p>
+                </div>
+
+                <div class="card-3d bg-gradient-to-br from-cyan-500 to-teal-500 rounded-2xl shadow-xl p-6 text-white">
+                    <div class="text-center mb-4">
+                        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-fish text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Công nghệ Chế biến Thủy - Hải sản</h3>
+                    </div>
+                    <p class="text-cyan-100 text-sm text-center">
+                        Kỹ thuật chế biến và bảo quản các sản phẩm từ thủy hải sản
+                    </p>
+                </div>
+            </div>
+
+            <!-- Calculator Sections -->
+            <div class="space-y-12">
+                <!-- Cold Technology Calculator -->
+                <div class="bg-gradient-to-r from-sky-50 to-cyan-50 rounded-2xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-sky-700 mb-6 flex items-center">
+                        <i class="fas fa-snowflake mr-3 text-sky-500"></i>
+                        Công nghệ Lạnh - Tính thời gian bảo quản thực phẩm
+                    </h3>
+                    
+                    <div class="formula-box rounded-xl p-6 mb-6">
+                        <h4 class="font-bold text-amber-700 mb-3">Công thức tính:</h4>
+                        <div class="space-y-2 text-gray-700">
+                            <p><strong>Bước 1:</strong> Tính Bi = (h × a) / k</p>
+                            <p><strong>Bước 2:</strong> Tính toán hệ số nhiệt độ và tra Fo từ đồ thị</p>
+                            <p><strong>Bước 3:</strong> Tính t = (Fo × Cp × ρ × a²) / k (đơn vị: giây)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Hệ số truyền nhiệt h (W/m².K)</label>
+                                <input type="number" id="h_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập h">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Kích thước đặc trưng a (m)</label>
+                                <input type="number" id="a_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập a" step="0.001">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Hệ số dẫn nhiệt k (W/m.K)</label>
+                                <input type="number" id="k_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập k" step="0.01">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nhiệt dung riêng Cp (J/kg.K)</label>
+                                <input type="number" id="cp_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập Cp">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Khối lượng riêng ρ (kg/m³)</label>
+                                <input type="number" id="rho_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập ρ">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Hệ số Fourier Fo</label>
+                                <input type="number" id="fo_cold" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập Fo" step="0.01">
+                            </div>
+                            <button onclick="calculateCold()" class="w-full bg-gradient-to-r from-sky-500 to-sky-600 text-white py-3 rounded-lg font-bold hover:from-sky-600 hover:to-sky-700 transition-all shadow-lg">
+                                <i class="fas fa-calculator mr-2"></i>Tính toán
+                            </button>
+                        </div>
+                        <div class="result-display rounded-xl p-6" id="coldResult">
+                            <h4 class="font-bold text-green-700 mb-4"><i class="fas fa-chart-line mr-2"></i>Kết quả</h4>
+                            <div class="space-y-3 text-gray-700">
+                                <p>Số Biot (Bi): <span id="bi_result" class="font-bold text-sky-600">--</span></p>
+                                <p>Thời gian t: <span id="t_result" class="font-bold text-sky-600">--</span> giây</p>
+                                <p>Quy đổi: <span id="t_minutes" class="font-bold text-sky-600">--</span> phút</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seafood Calculator -->
+                <div class="bg-gradient-to-r from-cyan-50 to-teal-50 rounded-2xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-teal-700 mb-6 flex items-center">
+                        <i class="fas fa-fish mr-3 text-teal-500"></i>
+                        Công nghệ Thủy - Hải sản - Tính tốc độ ươn hỏng tương đối (RRS)
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Cá ôn đới -->
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-bold text-cyan-700 mb-4 flex items-center">
+                                <i class="fas fa-temperature-low mr-2"></i>Đối với cá ôn đới
+                            </h4>
+                            <div class="formula-box rounded-lg p-4 mb-4">
+                                <p class="text-sm text-gray-700"><strong>Công thức:</strong></p>
+                                <p class="text-gray-600">RRS = (1 + 0.1 × T)²</p>
+                                <p class="text-gray-600 mt-2">Thời gian BQ ở t°C = Thời gian BQ ở 0°C / RRS</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nhiệt độ T (°C)</label>
+                                    <input type="number" id="temp_temperate" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập nhiệt độ">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Thời gian BQ ở 0°C (ngày)</label>
+                                    <input type="number" id="time_temperate" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập thời gian">
+                                </div>
+                                <button onclick="calculateTemperate()" class="w-full bg-gradient-to-r from-cyan-500 to-cyan-600 text-white py-2 rounded-lg font-bold hover:from-cyan-600 hover:to-cyan-700">
+                                    Tính RRS
+                                </button>
+                                <div class="bg-green-50 rounded-lg p-3 border border-green-200">
+                                    <p>RRS = <span id="rrs_temperate" class="font-bold text-green-600">--</span></p>
+                                    <p>Thời gian BQ = <span id="time_temperate_result" class="font-bold text-green-600">--</span> ngày</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cá nhiệt đới -->
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <h4 class="font-bold text-orange-700 mb-4 flex items-center">
+                                <i class="fas fa-temperature-high mr-2"></i>Đối với cá nhiệt đới
+                            </h4>
+                            <div class="formula-box rounded-lg p-4 mb-4">
+                                <p class="text-sm text-gray-700"><strong>Công thức:</strong></p>
+                                <p class="text-gray-600">Ln(RRS) = 0.12 × t</p>
+                                <p class="text-gray-600">→ RRS = e^(0.12 × t)</p>
+                                <p class="text-gray-600 mt-2">Thời gian BQ ở t°C = Thời gian BQ ở 0°C / RRS</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nhiệt độ t (°C)</label>
+                                    <input type="number" id="temp_tropical" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập nhiệt độ">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Thời gian BQ ở 0°C (ngày)</label>
+                                    <input type="number" id="time_tropical" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg" placeholder="Nhập thời gian">
+                                </div>
+                                <button onclick="calculateTropical()" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-2 rounded-lg font-bold hover:from-orange-600 hover:to-orange-700">
+                                    Tính RRS
+                                </button>
+                                <div class="bg-green-50 rounded-lg p-3 border border-green-200">
+                                    <p>RRS = <span id="rrs_tropical" class="font-bold text-green-600">--</span></p>
+                                    <p>Thời gian BQ = <span id="time_tropical_result" class="font-bold text-green-600">--</span> ngày</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-20 bg-gradient-to-br from-sky-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-amber-500 mb-4">Bài Báo Công Bố</h2>
+                <div class="section-divider w-32 mx-auto rounded-full"></div>
+                <a href="https://scholar.google.com/citations?user=-8ScGKYAAAAJ&hl=vi" target="_blank" 
+                   class="inline-flex items-center mt-4 text-sky-600 hover:text-sky-700">
+                    <i class="fab fa-google mr-2"></i>Xem trên Google Scholar
+                    <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Publication 1 -->
+                <div class="publication-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-white text-xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-gray-800 mb-2">
+                                Lựa chọn dòng nấm men phân lập từ dịch quả thanh long đỏ (Hylocereus polyrhizus) Tiền Giang
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                <strong>Tác giả:</strong> TKH Võ, HG Nguyễn, VB Nguyễn, TTT Nguyễn, HT Phan, CT Phan, ...
+                            </p>
+                            <p class="text-sky-600 text-sm">
+                                <i class="fas fa-journal-whills mr-1"></i>
+                                Tạp chí Nghiên cứu khoa học và Phát triển kinh tế Trường Đại học Tây Đô, 121-135
+                            </p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publication 2 -->
+                <div class="publication-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-white text-xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-gray-800 mb-2">
+                                Ảnh hưởng của chất khô hòa tan, pH, hàm lượng nấm men đến quá trình lên men rượu từ chuối già (Musa × paradisiaca)
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                <strong>Tác giả:</strong> TKH Võ, KT Nguyễn, TTT Nguyễn, THT Lâm
+                            </p>
+                            <p class="text-sky-600 text-sm">
+                                <i class="fas fa-journal-whills mr-1"></i>
+                                Nghiên cứu khoa học và Phát triển kinh tế Trường Đại học Tây Đô, 96-110
+                            </p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publication 3 -->
+                <div class="publication-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-white text-xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-gray-800 mb-2">
+                                Đánh giá hoạt lực lên men của các dòng nấm men phân lập từ thanh long trắng (Hylocereus undatus) trong tạo sản phẩm rượu vang
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                <strong>Tác giả:</strong> TTT Nguyễn, TV Phạm, TKH Võ, TH Trần, NT Châu, ĐK Lê
+                            </p>
+                            <p class="text-sky-600 text-sm">
+                                <i class="fas fa-journal-whills mr-1"></i>
+                                Tạp chí Nghiên cứu khoa học và Phát triển kinh tế Trường Đại học Tây Đô, 111-120
+                            </p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publication 4 -->
+                <div class="publication-card bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-white text-xl"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-gray-800 mb-2">
+                                Nghiên cứu sản xuất bột trái nhàu (Morinda citrifolia L) và ứng dụng bột trái nhàu làm siro
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                <strong>Tác giả:</strong> NK Dong, N Văn Ba, HP Thảo, NTT Thảo, VTK Hào, LNT Vi, LTK Ngân
+                            </p>
+                            <p class="text-sky-600 text-sm">
+                                <i class="fas fa-journal-whills mr-1"></i>
+                                Tạp chí Kiểm soát Thực phẩm Việt Nam 8 (1), 22-29
+                            </p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium">
+                                2024
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl md:text-4xl font-bold text-amber-500 mb-4">Đề Tài Nghiên Cứu</h2>
+                <div class="section-divider w-32 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Chủ nhiệm -->
+                <div class="card-3d bg-gradient-to-br from-sky-500 to-sky-600 rounded-2xl shadow-xl p-8 text-white">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-crown text-amber-300 text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Chủ nhiệm đề tài</h3>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+                        <h4 class="font-semibold text-lg mb-2">
+                            <i class="fas fa-flask mr-2 text-amber-300"></i>
+                            Nghiên cứu chế biến trứng cá rô phi có bổ sung lòng trắng trứng gà
+                        </h4>
+                        <p class="text-sky-100 text-sm mt-3">
+                            Đề tài nghiên cứu cấp cơ sở, tập trung vào việc phát triển sản phẩm thực phẩm mới từ nguồn nguyên liệu địa phương.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hướng dẫn -->
+                <div class="space-y-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-chalkboard-teacher text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Hướng dẫn sinh viên</h3>
+                    </div>
+
+                    <div class="publication-card bg-gray-50 rounded-xl p-5">
+                        <h4 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-seedling mr-2 text-green-500"></i>
+                            Nghiên cứu chế biến chả cá rô phi nghệ
+                        </h4>
+                        <p class="text-gray-600 text-sm">Ứng dụng nghệ trong chế biến sản phẩm từ cá rô phi</p>
+                    </div>
+
+                    <div class="publication-card bg-gray-50 rounded-xl p-5">
+                        <h4 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-wine-glass-alt mr-2 text-purple-500"></i>
+                            Tuyển chọn dòng nấm men có khả năng chịu nhiệt và chịu ethanol cao ứng dụng trong lên men rượu vang thanh long ruột đỏ
+                        </h4>
+                        <p class="text-gray-600 text-sm">Nghiên cứu về công nghệ lên men và sản xuất rượu vang</p>
+                    </div>
+
+                    <div class="publication-card bg-gray-50 rounded-xl p-5">
+                        <h4 class="font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-apple-alt mr-2 text-yellow-500"></i>
+                            Khảo sát quá trình sản xuất rượu vang chuối già cui (Musa acuminata Colla)
+                        </h4>
+                        <p class="text-gray-600 text-sm">Nghiên cứu quy trình sản xuất rượu vang từ chuối</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-sky-800 to-sky-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-amber-400">ThS. Võ Thị Kiên Hảo</h4>
+                    <p class="text-sky-200">Giảng viên Công nghệ Thực phẩm</p>
+                    <p class="text-sky-200">Khoa Sinh học Ứng dụng</p>
+                    <p class="text-sky-200">Trường Đại học Tây Đô</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-amber-400">Liên hệ</h4>
+                    <p class="text-sky-200 flex items-center mb-2">
+                        <i class="fas fa-phone mr-3"></i>0982 829 739
+                    </p>
+                    <p class="text-sky-200 flex items-center mb-2">
+                        <i class="fas fa-envelope mr-3"></i>vtkhao@tdu.edu.vn
+                    </p>
+                    <a href="https://scholar.google.com/citations?user=-8ScGKYAAAAJ&hl=vi" target="_blank" 
+                       class="text-sky-200 flex items-center hover:text-amber-400 transition-colors">
+                        <i class="fab fa-google mr-3"></i>Google Scholar
+                    </a>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-amber-400">Chuyên môn</h4>
+                    <ul class="text-sky-200 space-y-2">
+                        <li><i class="fas fa-check mr-2 text-amber-400"></i>Công nghệ Lạnh Thực phẩm</li>
+                        <li><i class="fas fa-check mr-2 text-amber-400"></i>Công nghệ Chế biến Đường & Bánh kẹo</li>
+                        <li><i class="fas fa-check mr-2 text-amber-400"></i>Công nghệ Chế biến Thủy - Hải sản</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-sky-700 mt-8 pt-8 text-center">
+                <p class="text-sky-300">© 2025 ThS. Võ Thị Kiên Hảo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Cold technology calculator
+        function calculateCold() {
+            const h = parseFloat(document.getElementById('h_cold').value);
+            const a = parseFloat(document.getElementById('a_cold').value);
+            const k = parseFloat(document.getElementById('k_cold').value);
+            const cp = parseFloat(document.getElementById('cp_cold').value);
+            const rho = parseFloat(document.getElementById('rho_cold').value);
+            const fo = parseFloat(document.getElementById('fo_cold').value);
+
+            if (isNaN(h) || isNaN(a) || isNaN(k) || isNaN(cp) || isNaN(rho) || isNaN(fo)) {
+                alert('Vui lòng nhập đầy đủ các thông số!');
+                return;
+            }
+
+            // Calculate Biot number
+            const bi = (h * a) / k;
+            
+            // Calculate time
+            const t = (fo * cp * rho * Math.pow(a, 2)) / k;
+            const tMinutes = t / 60;
+
+            document.getElementById('bi_result').textContent = bi.toFixed(4);
+            document.getElementById('t_result').textContent = t.toFixed(2);
+            document.getElementById('t_minutes').textContent = tMinutes.toFixed(2);
+        }
+
+        // Temperate fish RRS calculator
+        function calculateTemperate() {
+            const T = parseFloat(document.getElementById('temp_temperate').value);
+            const time0 = parseFloat(document.getElementById('time_temperate').value);
+
+            if (isNaN(T) || isNaN(time0)) {
+                alert('Vui lòng nhập đầy đủ các thông số!');
+                return;
+            }
+
+            // RRS = (1 + 0.1 * T)^2
+            const rrs = Math.pow(1 + 0.1 * T, 2);
+            const timeT = time0 / rrs;
+
+            document.getElementById('rrs_temperate').textContent = rrs.toFixed(4);
+            document.getElementById('time_temperate_result').textContent = timeT.toFixed(2);
+        }
+
+        // Tropical fish RRS calculator
+        function calculateTropical() {
+            const t = parseFloat(document.getElementById('temp_tropical').value);
+            const time0 = parseFloat(document.getElementById('time_tropical').value);
+
+            if (isNaN(t) || isNaN(time0)) {
+                alert('Vui lòng nhập đầy đủ các thông số!');
+                return;
+            }
+
+            // Ln(RRS) = 0.12 * t => RRS = e^(0.12 * t)
+            const rrs = Math.exp(0.12 * t);
+            const timeT = time0 / rrs;
+
+            document.getElementById('rrs_tropical').textContent = rrs.toFixed(4);
+            document.getElementById('time_tropical_result').textContent = timeT.toFixed(2);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
